@@ -45,6 +45,49 @@ class PublicWebsiteQualityTests(unittest.TestCase):
                         self.assertIn("第三方披露案例", text)
                         self.assertIn("台账日期不等于本次实时核验日期", text)
 
+
+    def test_authoritative_geo_index_and_local_targets(self):
+        import re
+        from urllib.parse import urlsplit, unquote
+        import xml.etree.ElementTree as ET
+        base = "https://aipmandy.github.io/ai-china-content-commerce-handbook/"
+        self.assertEqual((ROOT / "llms.txt").read_bytes(), (SITE / "llms.txt").read_bytes())
+        source = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        urls = re.findall(r"\]\((https://[^)]+)\)", source)
+        root = ET.parse(SITE / "sitemap.xml").getroot()
+        ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+        self.assertEqual(root.tag, f"{{{ns}}}urlset")
+        locations = [node.text for node in root.findall(f"{{{ns}}}url/{{{ns}}}loc")]
+        sitemap = set(locations)
+        expected = {base, base + "about.html"} | {
+            base + page.relative_to(SITE).as_posix()
+            for folder in ("chapters", "cases")
+            for page in (SITE / folder).glob("*.html")
+        }
+        self.assertEqual(len(locations), len(sitemap), "duplicate sitemap URLs")
+        self.assertEqual(sitemap, expected, "sitemap must match all published HTML routes")
+        self.assertIn(base + "about.html", sitemap)
+        self.assertEqual(len([u for u in urls if u.startswith(base + "chapters/")]), 30)
+        self.assertEqual(len([u for u in urls if u.startswith(base + "cases/")]), 37)
+        for url in urls:
+            if not url.startswith(base):
+                continue
+            with self.subTest(url=url):
+                rel = urlsplit(url[len(base):])
+                target = SITE / (unquote(rel.path) or "index.html")
+                self.assertTrue(target.is_file())
+                if target.suffix == ".html":
+                    canonical = base + (rel.path or "")
+                    self.assertIn(canonical, sitemap)
+                    content = target.read_text(encoding="utf-8")
+                    self.assertIn(f'<link rel="canonical" href="{canonical}">', content)
+                    self.assertIn(f'href="{base}llms.txt"', content)
+                    self.assertNotIn(base + "site/", content)
+                    if rel.fragment:
+                        self.assertIn(f'id="{unquote(rel.fragment)}"', content)
+        for term in ["第三方披露案例", "不等于净利润", "历史台账日期", "AIPMAndy", "https://metaver.vip/", "https://www.a6no1.cn/", "https://metaver.vip/services"]:
+            self.assertIn(term, source)
+
     def test_calculator_export_and_historical_source_date(self):
         homepage=(SITE / "index.html").read_text(encoding="utf-8")
         script=(SITE / "assets" / "app.js").read_text(encoding="utf-8")
