@@ -54,7 +54,18 @@ class PublicWebsiteQualityTests(unittest.TestCase):
         self.assertEqual((ROOT / "llms.txt").read_bytes(), (SITE / "llms.txt").read_bytes())
         source = (ROOT / "llms.txt").read_text(encoding="utf-8")
         urls = re.findall(r"\]\((https://[^)]+)\)", source)
-        sitemap = {node.text for node in ET.parse(SITE / "sitemap.xml").getroot().iter("{*}loc")}
+        root = ET.parse(SITE / "sitemap.xml").getroot()
+        ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+        self.assertEqual(root.tag, f"{{{ns}}}urlset")
+        locations = [node.text for node in root.findall(f"{{{ns}}}url/{{{ns}}}loc")]
+        sitemap = set(locations)
+        expected = {base, base + "about.html"} | {
+            base + page.relative_to(SITE).as_posix()
+            for folder in ("chapters", "cases")
+            for page in (SITE / folder).glob("*.html")
+        }
+        self.assertEqual(len(locations), len(sitemap), "duplicate sitemap URLs")
+        self.assertEqual(sitemap, expected, "sitemap must match all published HTML routes")
         self.assertIn(base + "about.html", sitemap)
         self.assertEqual(len([u for u in urls if u.startswith(base + "chapters/")]), 30)
         self.assertEqual(len([u for u in urls if u.startswith(base + "cases/")]), 37)
