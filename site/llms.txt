@@ -1,15 +1,96 @@
 # AI 中国内容电商保姆级实战教程
 
-> 免费开源的中国内容电商实践手册。维护者：AI 酋长 Andy / 星觉科技。资料与政策须按原始来源及时核验。
+> 面向商家、达人和服务商的免费中文实战手册：30 章、37 个有来源的第三方披露案例、26 套 AI 提示词、三种经济账计算器和 30 天执行计划。覆盖抖音、快手、小红书、视频号与淘宝直播。
 
-- 项目首页：https://aipmandy.github.io/ai-china-content-commerce-handbook/
-- 课程目录：https://aipmandy.github.io/ai-china-content-commerce-handbook/#chapters
-- 公开来源案例：https://aipmandy.github.io/ai-china-content-commerce-handbook/#cases
-- 真实数据利润测算工具：https://aipmandy.github.io/ai-china-content-commerce-handbook/#tools
-- 30 天实操计划：https://aipmandy.github.io/ai-china-content-commerce-handbook/#plan
-- 原始文档与贡献规则：https://github.com/AIPMAndy/ai-china-content-commerce-handbook
-- 个人官网：https://metaver.vip/
-- 公司官网：https://www.a6no1.cn/
-- 个人微信：AIPMAndy
+作者：AI 酋长 Andy（AIPMAndy） · 星觉科技
+- [原始仓库](https://github.com/AIPMAndy/ai-china-content-commerce-handbook)
+- [MIT 许可证](https://github.com/AIPMAndy/ai-china-content-commerce-handbook/blob/main/LICENSE)：仅适用于原创代码与教学文字；第三方名称、商标、平台规则、内容和来源链接不在授权范围。
+- [个人官网](https://metaver.vip/)
+- [公司官网](https://www.a6no1.cn/)
+- [咨询与服务](https://metaver.vip/services)
+- 微信：AIPMAndy
 
-知识边界：第三方案例的宣传数据不等于净利润或本项目作者的实绩；计算器只用于假设和压力测试，不构成收益承诺。具体平台合规/资质/费率以对应平台当期官方文件为准。
+## 开始实操
+- [网站首页](https://aipmandy.github.io/ai-china-content-commerce-handbook/)
+- [使用说明](https://aipmandy.github.io/ai-china-content-commerce-handbook/about.html)
+- [经营路线](https://aipmandy.github.io/ai-china-content-commerce-handbook/#routes)
+- [章节检索](https://aipmandy.github.io/ai-china-content-commerce-handbook/#chapters)
+- [第三方案例库](https://aipmandy.github.io/ai-china-content-commerce-handbook/#cases)
+- [利润与现金流工具](https://aipmandy.github.io/ai-china-content-commerce-handbook/#tools)
+- [AI 提示词](https://aipmandy.github.io/ai-china-content-commerce-handbook/#prompts)
+- [30 天计划](https://aipmandy.github.io/ai-china-content-commerce-handbook/#plan)
+- [官方来源与证据](https://aipmandy.github.io/ai-china-content-commerce-handbook/#resources)
+- [完整 PDF](https://aipmandy.github.io/ai-china-content-commerce-handbook/downloads/ai-china-content-commerce-handbook.pdf)
+
+下载完整仓库后可打开 site/index.html 离线使用。计算器是教学测算和压力测试，不代表真实收益；请用实际订单、退货、成本和现金流数据验证。公开来源案例不是作者的客户或经营业绩。披露的成交额、播放量不等于净利润，AI 的参与不等于因果证据。每篇案例或章节保留原始来源、来源性质及历史台账日期；日期不等于本次实时复核。资质、费率、合规规则应重新查阅对应平台当期官方文件。
+
+## 30 章课程
+- [01 认清四种赚钱模型](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/01.html)
+- [02 内容电商成交公式](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/02.html)
+- [03 平台选择：抖音、小红书、快手、视频号、淘宝](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/03.html)
+- [04 需求验证：找真实用户问题](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/04.html)
+- [05 SKU经济账：售价不是利润](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/05.html)
+- [06 选品评分与否决项](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/06.html)
+- [07 供应商与样品验收](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/07.html)
+- [08 账号开通与经营资质](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/08.html)
+- [09 商品详情页与卖点证据](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/09.html)
+- [10 内容账号定位](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/10.html)
+- [11 AI研究素材与事实卡](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/11.html)
+- [12 AI短视频脚本：一题三拍](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/12.html)
+- [13 手机拍摄：真实感优先](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/13.html)
+- [14 AI图片、剪辑与字幕](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/14.html)
+- [15 小红书图文商品笔记](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/15.html)
+- [16 抖音短视频带货链路](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/16.html)
+- [17 快手：信任和连续开播](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/17.html)
+- [18 视频号：把已有用户带入交易](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/18.html)
+- [19 淘宝直播：内容+货架](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/19.html)
+- [20 达人带货/买手合作](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/20.html)
+- [21 直播首场：60分钟脚本](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/21.html)
+- [22 AI客服与售后知识库](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/22.html)
+- [23 付费推广：先算止损线](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/23.html)
+- [24 指标复盘：从播放到净贡献](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/24.html)
+- [25 退货、库存和现金流](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/25.html)
+- [26 复购与用户价值](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/26.html)
+- [27 B端服务：AI电商内容代运营](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/27.html)
+- [28 B端交付验收与续约](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/28.html)
+- [29 7天完成第一单演练](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/29.html)
+- [30 30/90天迭代与规模化](https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/30.html)
+
+## 37 个第三方披露案例
+- [一本堂非遗铁锅｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C001.html)
+- [淳壹亿｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C002.html)
+- [合夏｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C003.html)
+- [苗龙御坊｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C004.html)
+- [哈曼卡顿×视说物语｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C005.html)
+- [飞利浦×视说物语｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C006.html)
+- [百雀羚｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C007.html)
+- [帮宝适｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C008.html)
+- [徕芬高速吹风机｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C009.html)
+- [CODEMINT纨素之肤｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C010.html)
+- [黛莱皙｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C011.html)
+- [喵梵思｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C012.html)
+- [蜗牛阅读｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C013.html)
+- [小北珠宝｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C014.html)
+- [秦磊男装｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C015.html)
+- [巴布豆学步鞋｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C016.html)
+- [MCM｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C017.html)
+- [大疆｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C018.html)
+- [周大福｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C019.html)
+- [ALMOND ROCKS｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C020.html)
+- [裘真植鞣皮具｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C021.html)
+- [blacknini尹华夫｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C022.html)
+- [JSC｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C023.html)
+- [香木雅舍｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C024.html)
+- [宜氧家具｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C025.html)
+- [RED CHAMBER｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C026.html)
+- [世大家水杯｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C027.html)
+- [moodytiger｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C028.html)
+- [头厨地域早餐｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C029.html)
+- [李嗲｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C030.html)
+- [范小洛老板娘｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C031.html)
+- [泉州匿名男装商家A｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C032.html)
+- [义乌百货商家（匿名）｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C033.html)
+- [方源（化名）｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C034.html)
+- [阿骏（化名）｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C035.html)
+- [UR官方旗舰店｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C036.html)
+- [喜临门旗舰店｜AI中国内容电商实战手册](https://aipmandy.github.io/ai-china-content-commerce-handbook/cases/C037.html)
