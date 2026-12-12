@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
  fs.mkdirSync(proof,{recursive:true});
  try{
   for(const width of [360,390,1280]){
-   const context=await browser.newContext({viewport:{width,height:850},acceptDownloads:true,reducedMotion:'reduce'});
+   const context=await browser.newContext({locale:'zh-CN',viewport:{width,height:850},acceptDownloads:true,reducedMotion:'reduce'});
    const page=await context.newPage();
    const errors=[];page.on('pageerror',error=>errors.push(error.message));
    await page.goto('http://127.0.0.1:8765/',{waitUntil:'load'});
@@ -76,6 +76,9 @@ const assert = require('node:assert/strict');
    assert.deepEqual(errors,[],'browser console errors');
    if(width===390||width===1280)await page.locator('#tools').screenshot({path:path.join(proof,'calc-'+width+'.png')});
    console.log('PASS viewport='+width+' source=29 missing-data=blocked fractional-orders=blocked CSV=verified');
+   await page.locator('[data-language]').click();
+   assert.equal(await page.locator('html').getAttribute('lang'),'en');
+   assert.ok(await page.locator('#author-links a[href="https://x.com/AIPMAndy"]').isVisible());
    await context.close();
   }
  }finally{await browser.close()}

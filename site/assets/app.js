@@ -1,4 +1,36 @@
 (function(){'use strict';
+const taskTitles = {
+  "认清四种赚钱模型": "Compare four business models",
+  "内容电商成交公式": "Map the order journey",
+  "平台选择：抖音、小红书、快手、视频号、淘宝": "Choose a Chinese platform",
+  "需求验证：找真实用户问题": "Verify what shoppers ask",
+  "SKU经济账：售价不是利润": "Calculate unit costs",
+  "选品评分与否决项": "Score products and rule out poor fits",
+  "供应商与样品验收": "Check suppliers and samples",
+  "账号开通与经营资质": "Review account eligibility",
+  "商品详情页与卖点证据": "Back product claims with evidence",
+  "内容账号定位": "Position a creator account",
+  "AI研究素材与事实卡": "Build a product fact sheet with AI",
+  "AI短视频脚本：一题三拍": "Write three shots for one question",
+  "手机拍摄：真实感优先": "Film a hands-on test",
+  "AI图片、剪辑与字幕": "Review AI images, edits and captions",
+  "小红书图文商品笔记": "Write a Xiaohongshu product note",
+  "抖音短视频带货链路": "Connect a Douyin clip to a sale",
+  "快手：信任和连续开播": "Plan a Kuaishou live session",
+  "视频号：把已有用户带入交易": "Bring existing customers to WeChat Channels",
+  "淘宝直播：内容+货架": "Pair Taobao Live with listings",
+  "达人带货/买手合作": "Work with creators and buyers",
+  "直播首场：60分钟脚本": "Run your first 60-minute livestream",
+  "AI客服与售后知识库": "Create a support knowledge base",
+  "付费推广：先算止损线": "Set an ad spending limit",
+  "指标复盘：从播放到净贡献": "Track views through to contribution",
+  "退货、库存和现金流": "Plan cash for returns and inventory",
+  "复购与用户价值": "Assess repeat purchases",
+  "B端服务：AI电商内容代运营": "Offer content services to merchants",
+  "B端交付验收与续约": "Review delivery before renewal",
+  "7天完成第一单演练": "Rehearse one order in seven days",
+  "30/90天迭代与规模化": "Review at 30 and 90 days"
+};
 const d=window.HANDBOOK_DATA;const $=q=>document.querySelector(q),el=(tag,cls,txt)=>{let x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=String(txt);return x};const money=n=>(Number(n)||0).toLocaleString('zh-CN',{style:'currency',currency:'CNY',maximumFractionDigits:2});const source=id=>d.sources.find(s=>s.id===id);let selectedRoute='service',calcMode='merchant',calcValues={},lastCalc=null;
 const progressKey='china-commerce-progress-v1';
 const validDays=new Set(d.plan30.map(day=>day.day));
@@ -16,8 +48,26 @@ function anchor(href,text,cls=''){const x=el('a',cls,text);x.href=href;return x}
 function asCard(){return el('div','card')}
 function renderRoutes(){const box=$('#routeGrid');d.routes.forEach(r=>{const b=el('button','card card-button'+(r.id===selectedRoute?' selected':''));b.type='button';const meta=el('div','meta',r.platform);const t=el('h3','',r.title);const p=el('p','',r.intro);const f=el('div','foot',r.buyer);b.append(meta,t,p,f);b.addEventListener('click',()=>{selectedRoute=r.id;box.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');renderRouteGuide()});box.append(b)});renderRouteGuide()}
 function renderRouteGuide(){const r=d.routes.find(x=>x.id===selectedRoute);const v=$('#routeGuide');v.textContent='';v.append(el('strong','',r.title+'｜第一步'));v.append(el('p','',r.first));v.append(el('p','',`进入门槛：${r.gate}。最大风险：${r.danger}。`));v.append(anchor('#chapters','接下来读：'+r.chapters.slice(0,4).map(id=>d.chapters.find(c=>c.id===id)?.title).join(' → '),'small-link'))}
-function filterMap(node,items,fn){node.textContent='';if(!items.length){node.append(el('div','empty','暂无匹配结果，试试清除筛选条件。'));return}items.forEach(item=>node.append(fn(item)))}
-function renderChapters(){let phase=$('#chapterPhase'),phases=[...new Set(d.chapters.map(x=>x.phase))];phases.forEach(p=>{const o=el('option','',p);o.value=p;phase.append(o)});function go(){const q=$('#chapterSearch').value.toLowerCase(),p=phase.value;const rows=d.chapters.filter(c=>(!p||c.phase===p)&&[c.title,c.goal,c.core,c.steps.join(' ')].join(' ').toLowerCase().includes(q));$('#chapterCount').textContent=`${rows.length}/${d.chapters.length} 章`;filterMap($('#chapterGrid'),rows,c=>{let a=el('article','card list-card'),top=el('div');top.append(el('div','meta',`CHAPTER ${c.id} · ${c.phase} · ${c.time}`),el('h3','',c.title),el('p','',c.goal),el('div','mini',c.steps[0]));a.append(top);let foot=el('div','foot');foot.append(anchor('chapters/'+c.id+'.html','打开完整实操步骤 →'));a.append(foot);return a})}$('#chapterSearch').addEventListener('input',go);phase.addEventListener('change',go);go()}
+function filterMap(node,items,fn){
+ node.textContent='';
+ if(items.length){items.forEach(item=>node.append(fn(item)));return}
+ const box=el('div','empty'),message=el('p','','暂无匹配结果，请换个关键词。');
+ message.setAttribute('role','status');
+ const reset=el('button','btn small','清除筛选');
+ reset.type='button';
+ reset.addEventListener('click',()=>{
+   const section=node.closest('section');
+   const input=section.querySelector('input[type="search"]');
+   section.querySelector('select').selectedIndex=0;
+   const checked=section.querySelector('input[type="checkbox"]');
+   if(checked)checked.checked=false;
+   input.value='';
+   input.dispatchEvent(new Event('input',{bubbles:true}));
+   input.focus();
+ });
+ box.append(message,reset);node.append(box);
+}
+function renderChapters(){let phase=$('#chapterPhase'),phases=[...new Set(d.chapters.map(x=>x.phase))];phases.forEach(p=>{const o=el('option','',p);o.value=p;phase.append(o)});function go(){const q=$('#chapterSearch').value.toLowerCase(),p=phase.value;const rows=d.chapters.filter(c=>(!p||c.phase===p)&&[taskTitles[c.title],c.title,c.goal,c.core,c.steps.join(' ')].join(' ').toLowerCase().includes(q));$('#chapterCount').textContent=`${rows.length}/${d.chapters.length} 章`;filterMap($('#chapterGrid'),rows,c=>{let a=el('article','card list-card'),top=el('div');top.append(el('div','meta',`CHAPTER ${c.id} · ${c.phase} · ${c.time}`),el('h3','',c.title),el('p','',c.goal),el('div','mini',c.steps[0]));a.append(top);let foot=el('div','foot');foot.append(anchor('chapters/'+c.id+'.html','打开完整实操步骤 →'));a.append(foot);return a})}$('#chapterSearch').addEventListener('input',go);phase.addEventListener('change',go);go()}
 function renderCases(){const ps=$('#casePlatform'),platforms=[...new Set(d.cases.map(c=>c.platform))];platforms.forEach(p=>{const o=el('option','',p);o.value=p;ps.append(o)});function go(){const q=$('#caseSearch').value.toLowerCase(),p=ps.value,ai=$('#aiOnly').checked;const rows=d.cases.filter(c=>(!p||c.platform===p)&&(!ai||c.ai_disclosed)&&[c.name,c.play,c.result,c.takeaway].join(' ').toLowerCase().includes(q));$('#caseCount').textContent=`${rows.length}/${d.cases.length} 例`;filterMap($('#caseGrid'),rows,c=>{const s=source(c.source),a=el('article','card list-card case-card'),top=el('div');top.append(el('div','meta',`${c.id} · ${c.platform} · ${c.period}`),el('h3','',c.name),el('div','result',c.result),el('p','mini',c.play),el('p','',`AI：${c.ai}`));a.append(top);let foot=el('div','foot');foot.append(anchor('cases/'+c.id+'.html','查看完整拆解 →'));const link=anchor(s.url,'原始来源 ↗');link.target='_blank';link.rel='noopener noreferrer';foot.append(link);a.append(foot);return a})}[$('#caseSearch'),ps,$('#aiOnly')].forEach(x=>x.addEventListener(x.type==='checkbox'?'change':x.tagName==='INPUT'?'input':'change',go));go()}
 async function showCopy(btn,text){
  const previous=btn.textContent;btn.disabled=true;let ok=false;
