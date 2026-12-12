@@ -29,7 +29,7 @@
     timer = setTimeout(() => { el.textContent = ''; },3200);
   }
   async function copy(value, success) {
-    try { await navigator.clipboard.writeText(value); tell(success); }
+    try { await navigator.clipboard.writeText(value); tell(success); return true; }
     catch {
       const modal = one('#deck-copy'), input = modal.querySelector('textarea');
       input.value = value;
@@ -53,6 +53,7 @@
   function publicLink(){
     const target = new URL(one('link[rel="canonical"]').href);
     target.searchParams.set('lang',lang);
+    target.searchParams.set('via','share');
     if(options[position]) target.searchParams.set('shot',options[position]);
 
     return target.toString();
@@ -85,6 +86,238 @@
   });
   function paint() {}
   language();
+  // Entries and draft text live in this page only. Event names carry no input values.
+  function installWorksheet(config) {
+    const panel=one('#worksheet');
+    if(!panel)return;
+    const by=id=>one('#wk-'+id);
+    const inputs=all('#wk-form input');
+    const text=v=>Array.isArray(v)?say(...v):v;
+    const example=()=>config.example.map(text);
+    const form=by('form'), request=by('ask');
+    const source=query.get('via')==='share'?'share':!document.referrer?'direct':document.referrer.startsWith(location.origin+'/')?'internal':'referral';
+    const events=Object.create(null);
+    function record(action){
+      events[action]=(events[action]||0)+1;
+      panel.dispatchEvent(new CustomEvent('freekit:activity',{bubbles:true,detail:{source,action,count:events[action],tool:config.code}}));
+    }
+    const invalidLink=query.has('exercise')&&query.get('exercise')!=='1';
+    let current=position;
+    let usedExample=false, complete=false, changed=false, resultText='';
+    const drafts=new Map();
+    const labels=()=>Array.isArray(config.form[0][0])?config.form[position]:config.form;
+    const label=()=>config.sections?text(config.sections[position]):
+      choices[position]?.innerText.replace(/^\d+\s*/,'').trim()||say('单笔成本','Unit costs');
+    const choice=()=>text(config.steps[position]);
+    const trimValues=()=>inputs.map(input=>input.value.trim());
+    function clearError(where){
+      by(where===request?'ask-error':'error').textContent='';
+      where.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
+    }
+    function error(where,input,message){
+      by(where===request?'ask-error':'error').textContent=message;
+      input.setAttribute('aria-invalid','true');input.focus();
+    }
+    function check(){
+      clearError(form);
+      const vals=trimValues();
+      for(let n=0;n<vals.length;n++){
+        const raw=vals[n], name=text(labels()[n]), kind=inputs[n].inputMode;
+        if(!raw)return error(form,inputs[n],say('请填写「'+name+'」。','Enter a value for “'+name+'”.'));
+        if(kind==='numeric'&&(!/^\d{1,9}$/.test(raw)||(!n&&Number(raw)===0)))
+          return error(form,inputs[n],say(n?'请输入不超过九位的非负整数。':'样本数须为大于零的整数，最多九位。',n?'Use zero or a positive whole number, up to nine digits.':'Use a positive sample size, up to nine digits.'));
+        if(kind==='decimal'&&(!/^\d{1,8}(?:\.\d{1,2})?$/.test(raw)||((!n||config.operation==='orders')&&Number(raw)===0)))
+          return error(form,inputs[n],say('请检查「'+name+'」。金额最多八位整数、两位小数，售价和单笔贡献须为正。','Check “'+name+'”. Use up to eight digits and two decimals. Sale price and contribution must be positive.'));
+        if(kind==='text'&&raw.length<2)
+          return error(form,inputs[n],say('请把「'+name+'」写得更具体。','Add a little detail to “'+name+'”.'));
+      }
+      if(config.operation==='rate'&&Number(vals[1])>Number(vals[0]))
+        return error(form,inputs[1],say('第二项应是第一项的子集，不能超过总数。','The second count cannot exceed the first.'));
+      return true;
+    }
+    function outcome(values){
+      const [a,b,c]=values, next=choice();
+      return [a, b, [
+        say('0–3 秒 · 把'+a+'放在使用场景里，直接问「'+b+'」','0–3s · Show '+a+' in use. Ask “'+b+'”'),
+        say('3–12 秒 · 在同一画面示范一次，保留条件和真实结果。','3–12s · Show one test, its conditions and the actual result in one take.'),
+        say('12–15 秒 · 说出适用限制，邀请观众提出下一个问题。','12–15s · State a limit and ask what to test next.'),
+        next
+      ]];
+    }
+    function draw(){
+      const vals=complete?trimValues():example();
+      const [headline,basis,items]=outcome(vals);
+      const kind=complete&&!usedExample?say('本次结果','Your result'):say('教学示例','Worked example');
+      by('label').textContent=kind;
+      by('head').textContent=headline;
+      by('basis').textContent=basis;
+
+      by('list').replaceChildren(...items.map(item=>{
+        const li=document.createElement('li');li.textContent=item;return li;
+      }));
+      by('feedback').textContent=changed?say('输入已改变。重新提交前显示示例。','Inputs changed. Showing the example until you submit again.'):'';
+      resultText=[text(config.title),kind+' · '+label(),headline,basis,...items.map((s,i)=>(i+1)+'. '+s),'',say('练习来源','Exercise')+' · '+one('link[rel="canonical"]').href].join('\n');
+    }
+    function refresh(){
+      clearError(form);clearError(request);
+      if(current!==position){
+        drafts.set(current,{values:trimValues(),usedExample,complete,changed});
+        const old=drafts.get(position);current=position;
+        usedExample=!!old?.usedExample;complete=!!old?.complete;changed=!!old?.changed;
+        inputs.forEach((input,n)=>input.value=old?.values[n]||'');
+        resetPreview();
+      }
+      labels().forEach((name,i)=>{
+        by('label-'+i).textContent=text(name);
+        inputs[i].placeholder=say('例如，','e.g. ')+example()[i];
+        if(usedExample)inputs[i].value=example()[i];
+      });
+      by('goal').placeholder=text(config.ask);
+      by('choice').textContent=label();
+      if(query.has('exercise')){
+        by('received').hidden=false;
+        by('received').textContent=invalidLink?say('这个版本的链接无法识别。可以从当前示例开始。','Unknown link version. Start with the current example.'):
+          say('你打开的是公开练习。用下方示例试一次，或直接填自己的信息。','This is a shared exercise. Try the example or use your own inputs.');
+      }
+      draw();
+      if(!by('preview').hidden)draft();
+      one('#deck-toast').textContent='';
+      const description=one('meta[name="description"]').content;
+      const title=document.title;
+      for(const [key,value]of Object.entries({'og:title':title,'og:description':description,'og:locale':say('zh_CN','en_US'),'twitter:title':title,'twitter:description':description})){
+        const tag=one('meta[property="'+key+'"],meta[name="'+key+'"]');
+        if(tag)tag.content=value;
+      }
+    }
+    function show(){
+      draw();
+      const output=by('output');
+      output.focus({preventScroll:true});
+      if(output.getBoundingClientRect().bottom>innerHeight-30||output.getBoundingClientRect().top<85)
+        output.scrollIntoView({block:'start'});
+    }
+    form.addEventListener('input',()=>{
+      clearError(form);usedExample=false;changed=changed||complete;complete=false;draw();
+    });
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      if(!check())return;
+      complete=true;changed=false;show();
+      record(usedExample?'example':'activation');
+      if(!usedExample&&source==='share')record('share_activation');
+    });
+    by('example').addEventListener('click',()=>{
+      clearError(form);
+      inputs.forEach((input,i)=>input.value=example()[i]);
+      usedExample=true;complete=true;changed=false;show();record('example');
+    });
+    by('copy').addEventListener('click',async()=>{
+      if(await copy(resultText,say('结果已复制','Result copied')))record('result_copy');
+    });
+    by('download').addEventListener('click',()=>{
+      const a=document.createElement('a');
+      const file=new Blob(['\uFEFF',resultText],{type:'text/plain;charset=utf-8'});
+      const url=URL.createObjectURL(file);
+      a.href=url;a.download=languageKey.split('/')[0]+'-exercise.txt';
+      a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
+      by('feedback').textContent=say('已请求下载。请查看浏览器下载列表。','Download requested. Check your browser downloads.');
+      record('result_download_request');
+    });
+    by('share').addEventListener('click',async()=>{
+      const url=new URL(publicLink());
+      url.searchParams.set('via','share');
+      url.searchParams.set('exercise','1');
+      url.hash='worksheet';
+      if(await copy(url.href,say('已复制练习链接，未附带输入内容','Exercise link copied without your entries')))record('exercise_link_copied');
+    });
+    function resetPreview(){
+      clearError(request);by('preview').hidden=true;by('text').value='';
+    }
+    function draft(){
+      const time=by('time').selectedOptions[0].textContent.trim();
+      by('text').value=[
+        say('Andy 你好，我想咨询','Hi Andy, I’d like to discuss ')+text(config.subject)+' · '+label(),
+        say('希望解决的问题','My goal')+' — '+by('goal').value.trim(),
+        say('希望开始的时间','Preferred start')+' — '+time,
+        say('想先确认适合的服务、交付内容、时间与费用。','Could we confirm the scope, deliverables, timing and fees?'),
+        say('练习来源','Exercise')+' · '+one('link[rel="canonical"]').href
+      ].join('\n');
+      by('text').scrollTop=0;
+    }
+    request.addEventListener('input',resetPreview);
+    request.addEventListener('submit',e=>{
+      e.preventDefault();resetPreview();
+      if(by('goal').value.trim().length<4)
+        return error(request,by('goal'),say('请用一句话写下希望解决的问题。','Describe the specific problem in one sentence.'));
+      if(!by('time').value)
+        return error(request,by('time'),say('请选择希望开始的时间。','Choose a preferred start time.'));
+      draft();by('preview').hidden=false;by('text').focus();by('text').setSelectionRange(0,0);by('text').scrollTop=0;record('brief_ready');
+    });
+    by('copy-request').addEventListener('click',async()=>{
+      if(await copy(by('text').value,say('摘要已复制，尚未发送','Request copied, not sent')))record('brief_copied');
+    });
+    by('copy-id').addEventListener('click',async()=>{
+      if(await copy('AIPMAndy',say('微信号已复制','WeChat ID copied')))record('contact_copy');
+    });
+    by('offer').addEventListener('click',()=>record('service_open'));
+    by('service').addEventListener('toggle',()=>{if(by('service').open)record('consult_interest')});
+    one('[data-language]').addEventListener('click',refresh);
+    new MutationObserver(()=>{if(current!==position)refresh();}).observe(start,{attributes:true,attributeFilter:['data-step']});
+    refresh();record('visit');
+    if(source==='share')record('share_open');
+  }
+  installWorksheet({
+  "code": "TAKE 01–03",
+  "title": [
+    "把一句顾客提问拍成 15 秒",
+    "Turn a question into a 15-second shoot"
+  ],
+  "operation": "shots",
+  "form": [
+    [
+      "商品名称",
+      "Product"
+    ],
+    [
+      "顾客最想确认什么？",
+      "What does the customer want to know?"
+    ]
+  ],
+  "example": [
+    [
+      "通勤保温杯",
+      "Travel mug"
+    ],
+    [
+      "放进包里会漏吗？",
+      "Will it leak inside my bag?"
+    ]
+  ],
+  "subject": [
+    "短视频拍摄",
+    "Product video"
+  ],
+  "ask": [
+    "例如，想核实哪个镜头能带来咨询",
+    "Which shot should I test for enquiries?"
+  ],
+  "steps": [
+    [
+      "用顾客原话录两版开头，其余镜头不变。",
+      "Try two openings with the same demonstration."
+    ],
+    [
+      "镜头不中断，写清测试条件和局限。",
+      "Keep the test in one take and show its limits."
+    ],
+    [
+      "只留一个行动邀请，记录真实提问。",
+      "End with one invitation and log real questions."
+    ]
+  ],
+  "sections": null
+});
+
 })();
 
 // Original evidence, customer disclosures and source documents stay in Chinese.
@@ -455,7 +688,7 @@
     }
     if (previous.has(node) || !/[\u3400-\u9fff]/.test(value)) return;
     const parent=node.parentElement;
-    if(!parent || parent.closest('.deck,.deck-mast,#author-links,#deck-toast,#deck-copy,script,style,textarea,pre,code,dialog')) return;
+    if(!parent || parent.closest('#worksheet,.deck,.deck-mast,#author-links,#deck-toast,#deck-copy,script,style,textarea,pre,code,dialog')) return;
     let translation=strings.get(value);
     if(!translation) {
       const clean=value

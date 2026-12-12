@@ -31,7 +31,7 @@
 
 <div class="tc-copy"><div class="deck-kicker"><span class="lang-cn" lang="zh-CN">内容电商 · 实拍练习</span><span class="lang-en" lang="en">China commerce · Shot planner</span></div>
 <h1><span class="lang-cn" lang="zh-CN">一件商品，<br>拍好三个镜头。</span><span class="lang-en" lang="en">One product.<br>Three shots.</span></h1>
-<p class="deck-intro"><span class="lang-cn" lang="zh-CN">拿一只随行杯当样品。先拍顾客想看的证据，再让 AI 帮你整理脚本。</span><span class="lang-en" lang="en">Start with a travel mug. Film what a shopper needs to see, then let AI help you write the script.</span></p>
+<p class="deck-intro"><span class="lang-cn" lang="zh-CN">拿一只随行杯当样品。先拍顾客想看的证据，再让 AI 帮你整理脚本。</span><span class="lang-en" lang="en">Start with a travel mug. Film what a shopper needs to see, then let AI help you write the script.</span><a class="wk-jump" href="#worksheet"><span class="lang-cn" lang="zh-CN">写我的三镜头脚本</span><span class="lang-en" lang="en">Draft my shot list</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v13m-6-6 6 6 6-6"/></svg></a></p>
 <div class="deck-actions"><a href="chapters/12.html" class="deck-cta"><span class="lang-cn" lang="zh-CN">打开分镜教程</span><span class="lang-en" lang="en">Plan the shoot</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a><button type="button" class="deck-share" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 10a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"/></svg><span class="lang-cn" lang="zh-CN">分享分镜</span><span class="lang-en" lang="en">Share shots</span></button></div>
 </div>
 <div class="tc-monitor">
@@ -78,6 +78,63 @@
 <a href="#prompts"><b id="statPrompts">26</b><span class="lang-cn" lang="zh-CN">套 AI 提示词</span><span class="lang-en" lang="en">AI prompts</span> ↗</a>
 <a href="#tools"><span class="lang-cn" lang="zh-CN">算一笔利润</span><span class="lang-en" lang="en">Check margins</span> →</a></div>
 </div></div>
+<div id="worksheet" role="region" tabindex="-1" aria-labelledby="wk-title">
+ <div class="wk-grid">
+  <div class="wk-left">
+   <div class="wk-kicker"><span>TAKE 01–03</span><span id="wk-choice"></span></div>
+   <h2 id="wk-title"><span class="lang-cn" lang="zh-CN">把一句顾客提问拍成 15 秒</span><span class="lang-en" lang="en">Turn a question into a 15-second shoot</span></h2>
+   <p id="wk-desc"><span class="lang-cn" lang="zh-CN">填商品和一个能实拍验证的问题。开拍前先核对证据。</span><span class="lang-en" lang="en">Name the product and a question you can test on camera.</span></p>
+   <p id="wk-received" hidden></p>
+   <form id="wk-form" novalidate autocomplete="off" aria-labelledby="wk-title">
+    <div class="wk-fields"><label for="wk-field-0"><span id="wk-label-0"><span class="lang-cn" lang="zh-CN">商品名称</span><span class="lang-en" lang="en">Product</span></span><input id="wk-field-0" type="text" inputmode="text" maxlength="100" aria-describedby="wk-error" required></label><label for="wk-field-1"><span id="wk-label-1"><span class="lang-cn" lang="zh-CN">顾客最想确认什么？</span><span class="lang-en" lang="en">What does the customer want to know?</span></span><input id="wk-field-1" type="text" inputmode="text" maxlength="100" aria-describedby="wk-error" required></label></div>
+    <p id="wk-error" class="wk-error" role="alert"></p>
+    <div class="wk-controls"><button type="submit" class="wk-primary"><span class="lang-cn" lang="zh-CN">生成分镜表</span><span class="lang-en" lang="en">Build shot list</span></button><button type="button" class="wk-plain" id="wk-example"><span class="lang-cn" lang="zh-CN">填入示例</span><span class="lang-en" lang="en">Use example</span></button></div>
+    <p class="wk-small"><span class="lang-cn" lang="zh-CN">免费使用，输入只在本页处理。</span><span class="lang-en" lang="en">Free to use. Entries stay on this page.</span></p>
+   </form>
+  </div>
+  <div class="wk-slip">
+   <div class="wk-top"><span id="wk-label"></span><span aria-hidden="true">REC ●</span></div>
+   <div id="wk-output" tabindex="-1" aria-labelledby="wk-head" role="group">
+    <h3 id="wk-head"></h3>
+    <p id="wk-basis"></p>
+    <ol id="wk-list"></ol>
+   </div>
+   <div class="wk-controls wk-tools">
+    <button type="button" id="wk-copy"><span class="lang-cn" lang="zh-CN">复制结果</span><span class="lang-en" lang="en">Copy result</span></button>
+    <button type="button" id="wk-download"><span class="lang-cn" lang="zh-CN">下载 TXT ↓</span><span class="lang-en" lang="en">Save TXT ↓</span></button>
+    <button type="button" id="wk-share"><span class="lang-cn" lang="zh-CN">分享练习 ↗</span><span class="lang-en" lang="en">Share exercise ↗</span></button>
+   </div>
+   <p class="wk-small"><span class="lang-cn" lang="zh-CN">只分享当前练习和公开示例，输入和笔记不会进入链接。</span><span class="lang-en" lang="en">The link shares this exercise and its public example only. Entries and notes stay private.</span></p>
+   <p class="wk-small" role="status" id="wk-feedback"></p>
+  </div>
+ </div>
+ <details id="wk-service">
+  <summary><span><span class="lang-cn" lang="zh-CN">一起复核分镜与获客目标 · 可选咨询</span><span class="lang-en" lang="en">Review a shoot with Andy · Optional</span></span><span aria-hidden="true" class="wk-plus"></span></summary>
+  <div class="wk-consult">
+   <div>
+    <h3><span class="lang-cn" lang="zh-CN">短视频拍摄</span><span class="lang-en" lang="en">Product video</span></h3>
+    <p><span class="lang-cn" lang="zh-CN">带着分镜表找 Andy 讨论内容获客，先确认拍什么、如何衡量有效咨询。</span><span class="lang-en" lang="en">Ask Andy to review your shots and define what counts as a qualified enquiry.</span></p>
+    <p class="wk-small"><span class="lang-cn" lang="zh-CN">可先整理问题，再自行联系。范围、费用和交付时间须双方确认，不保证经营结果。</span><span class="lang-en" lang="en">Prepare a question before contacting Andy. Agree on scope, fees and timing directly. Business outcomes vary.</span></p>
+    <a id="wk-offer" href="https://metaver.vip/services" rel="noopener noreferrer" target="_blank"><span class="lang-cn" lang="zh-CN">查看 Andy 的服务 ↗</span><span class="lang-en" lang="en">Explore Andy’s services ↗</span></a>
+   </div>
+   <div>
+    <form id="wk-ask" novalidate autocomplete="off">
+     <label for="wk-goal"><span class="lang-cn" lang="zh-CN">这次希望解决什么？请勿填写个人信息或客户资料。</span><span class="lang-en" lang="en">What do you want to resolve? Leave out names and customer data.</span></label>
+     <textarea id="wk-goal" rows="2" maxlength="240" aria-describedby="wk-ask-error"></textarea>
+     <label for="wk-time"><span class="lang-cn" lang="zh-CN">希望何时开始？</span><span class="lang-en" lang="en">When do you want to start?</span></label>
+     <select id="wk-time" aria-describedby="wk-ask-error"><option value="" data-english="Select a time frame">请选择时间</option><option value="week" data-english="Within a week">一周内</option><option value="month" data-english="Within a month">一个月内</option><option value="later" data-english="Later than a month">一个月以后</option></select>
+     <p id="wk-ask-error" class="wk-error" role="alert"></p>
+     <button type="submit" class="wk-primary"><span class="lang-cn" lang="zh-CN">预览咨询摘要</span><span class="lang-en" lang="en">Preview request</span></button>
+    </form>
+    <div id="wk-preview" hidden>
+     <label for="wk-text"><span class="lang-cn" lang="zh-CN">尚未发送。检查内容后，自行复制给 Andy。</span><span class="lang-en" lang="en">Not sent. Review the request and copy it to Andy yourself.</span></label>
+     <textarea readonly id="wk-text" rows="6"></textarea>
+     <div class="wk-controls"><button id="wk-copy-request" type="button" class="wk-primary"><span class="lang-cn" lang="zh-CN">复制摘要</span><span class="lang-en" lang="en">Copy request</span></button><button id="wk-copy-id" type="button" class="wk-plain"><span class="lang-cn" lang="zh-CN">复制微信 AIPMAndy</span><span class="lang-en" lang="en">Copy WeChat ID AIPMAndy</span></button></div>
+    </div>
+   </div>
+  </div>
+ </details>
+</div>
 <div id="author-links" class="deck-author"><div class="deck-width">
     <div class="deck-id"><span>Andy</span><span><span class="lang-cn" lang="zh-CN">微信 </span><span class="lang-en" lang="en">WeChat </span><strong>AIPMAndy</strong></span>
     <button type="button" data-copy-id><span class="lang-cn" lang="zh-CN">复制微信号</span><span class="lang-en" lang="en">Copy ID</span></button><span class="wechat-feedback" role="status"></span></div>
