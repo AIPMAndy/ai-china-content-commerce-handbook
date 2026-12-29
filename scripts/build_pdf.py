@@ -93,11 +93,11 @@ def make(chapters,cases,routes,days,sources,date):
             table+=f'<tr><td class="daynum">{esc(day.get("day"))}</td><td><b>{esc(day.get("title"))}</b><span>{esc(day.get("proof"))}</span></td></tr>'
         groups+=f'<section class="days"><div class="overline">SPRINT {i//10+1:02d}</div><table class="day-table">{table}</table></section>'
     page=lambda number,title,subtitle:f'<header class="head"><div class="overline">{number}</div><h2>{title}</h2><p>{subtitle}</p></header>'
-    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>AI 中国内容电商保姆级实战手册 · AI 酋长 Andy</title><meta name="author" content="AI 酋长 Andy"><style>{CSS}</style></head><body>
+    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>AI 中国内容电商保姆级实战手册 · AI酋长Andy</title><meta name="author" content="AI酋长Andy"><style>{CSS}</style></head><body>
 <section class="cover"><div class="overline">XINGJUE TECHNOLOGY / OPEN KNOWLEDGE</div><h1>AI 中国内容电商<br>保姆级实战手册</h1>
 <p class="subtitle">从选对商业模式到完成真实生意验证。用 AI 提高效率，但不靠夸张截图、伪造数据或空洞模板。</p>
 <div class="ruleline"></div><div class="stats"><div class="stat"><b>{len(chapters):02d}</b><span>实操章节</span></div><div class="stat"><b>{len(cases):02d}</b><span>公开来源案例</span></div><div class="stat"><b>{len(routes):02d}</b><span>商业路线</span></div><div class="stat"><b>{len(days):02d}</b><span>行动计划天数</span></div></div>
-<div class="imprint">AI 酋长 Andy / 星觉科技<br>微信 AIPMAndy · metaver.vip · a6no1.cn<br>PDF 生成日期：{esc(date)} · 免费开源</div></section>
+<div class="imprint">AI酋长Andy / 星觉科技<br>微信 AIPMAndy · metaver.vip · a6no1.cn<br>PDF 生成日期：{esc(date)} · 免费开源</div></section>
 <section class="intro">{page('00 / READ FIRST','从真实问题出发','不是“看了就能赚钱”，而是每一步留下证据。')}
 <div class="note"><b>使用顺序</b><p>选商业路径 → 按章节做实验 → 用原始数据算净贡献 → 复盘并调整。第三方商业案例仅按来源披露，不代表作者实绩。</p></div>
 <p><b>包含：</b>30章实操、案例拆解、30天行动表、官方来源；在线版还有筛选工具、利润计算器和进度记录。</p>

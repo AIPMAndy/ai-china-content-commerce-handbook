@@ -2,7 +2,7 @@
 
 > 面向商家、达人和服务商的免费中文实战手册：30 章、37 个有来源的第三方披露案例、26 套 AI 提示词、三种经济账计算器和 30 天执行计划。覆盖抖音、快手、小红书、视频号与淘宝直播。
 
-作者：AI 酋长 Andy（AIPMAndy） · 星觉科技
+作者：AI酋长Andy（AIPMAndy） · 星觉科技
 - [原始仓库](https://github.com/AIPMAndy/ai-china-content-commerce-handbook)
 - [MIT 许可证](https://github.com/AIPMAndy/ai-china-content-commerce-handbook/blob/main/LICENSE)：仅适用于原创代码与教学文字；第三方名称、商标、平台规则、内容和来源链接不在授权范围。
 - [个人官网](https://metaver.vip/)
