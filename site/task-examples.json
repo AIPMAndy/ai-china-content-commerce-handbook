@@ -1,0 +1,141 @@
+{
+  "product": "ai-china-content-commerce-handbook",
+  "title": {
+    "zh": "商品分镜与成交",
+    "en": "Product demos and orders"
+  },
+  "canonical": "https://aipmandy.github.io/ai-china-content-commerce-handbook/",
+  "languages": [
+    "zh-CN",
+    "en"
+  ],
+  "access": {
+    "login": false,
+    "submission": false,
+    "api": false,
+    "writes": false,
+    "scope": "Local worksheet only. No progress updates, messages or payments."
+  },
+  "privacy": {
+    "zh": "输入只在本页处理。不要填写客户资料，也不要将输入放进链接。",
+    "en": "Entries stay on this page. Omit customer data and keep inputs out of links."
+  },
+  "evidence": {
+    "zh": "教学模拟，链接说明方法，示例数字不代表实际经营结果。",
+    "en": "Simulations only. Sources document the method. Figures are not observed results."
+  },
+  "reading": "https://aipmandy.github.io/ai-china-content-commerce-handbook/llms.txt",
+  "guide": "https://aipmandy.github.io/ai-china-content-commerce-handbook/agent-guide.md",
+  "reference": "https://aipmandy.github.io/ai-china-content-commerce-handbook/#worked-example",
+  "rule": {
+    "zh": "每项 2–100 个 UTF-16 代码单元，去掉首尾空格。",
+    "en": "Use 2–100 UTF-16 units per field and trim whitespace."
+  },
+  "method": {
+    "zh": "按 0–3、3–12、12–15 秒分段。输出三段分镜和一条复查建议。",
+    "en": "Split 15 seconds into 3, 9 and 3 seconds. Return three shots and one review prompt."
+  },
+  "validation": {
+    "zh": "须填写两项。缺少实拍证据时保留问题，不能给出性能结论。",
+    "en": "Enter both fields. Do not claim product performance without evidence."
+  },
+  "conversion": {
+    "zh": "订单须核对付款、退款和来源。拍完分镜只说明脚本已执行。",
+    "en": "Check payment, refunds and source separately from filming."
+  },
+  "actions": {
+    "form": "#wk-form",
+    "submit": "#wk-form button[type=\"submit\"]",
+    "example": "#wk-example",
+    "label": "#wk-label",
+    "result": "#wk-head",
+    "explanation": "#wk-basis",
+    "steps": "#wk-list",
+    "error": "#wk-error"
+  },
+  "onError": {
+    "zh": "核对标错的字段后重试。错误时仍可见的教学示例不能当作结果。",
+    "en": "Correct the indicated field and resubmit. Do not read a worked example as the result of a failed calculation."
+  },
+  "tasks": [
+    {
+      "id": "exercise-1",
+      "entry": "https://aipmandy.github.io/ai-china-content-commerce-handbook/?lang=zh&shot=hook#worksheet",
+      "question": {
+        "zh": "15 秒怎么拍清楚保温杯会不会漏？",
+        "en": "How can a 15-second demo test a travel mug for leaks?"
+      },
+      "answer": {
+        "zh": "0–3 秒问“放进包里会漏吗？”；3–12 秒连续拍摄装水、扣盖、倒置；12–15 秒展示杯口和纸巾。3 + 9 + 3 = 15 秒，只描述镜头里实际发生的事。",
+        "en": "Ask the question for 3 seconds. Film the fill, seal and inversion in one 9-second take. Spend 3 seconds showing the rim and tissue. Report only what happened in that 15-second demo."
+      },
+      "limits": {
+        "zh": "一条视频能证明这次测试。要算成交，按同一归因期核对已付且未退款的订单号。10 笔付款中全退 2 笔，保留 8 笔。播放和加购分开记录。",
+        "en": "A demo documents one test. Count distinct paid order IDs in the same attribution period. Ten payments with two full refunds leave eight orders. Track views and carts separately."
+      },
+      "fields": [
+        {
+          "name": "product",
+          "selector": "#wk-field-0",
+          "label": {
+            "zh": "商品名称",
+            "en": "Product"
+          },
+          "unit": "text",
+          "required": true,
+          "example": "通勤保温杯",
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        {
+          "name": "question",
+          "selector": "#wk-field-1",
+          "label": {
+            "zh": "顾客最想确认什么？",
+            "en": "What does the customer want to know?"
+          },
+          "unit": "text",
+          "required": true,
+          "example": "放进包里会漏吗？",
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        }
+      ],
+      "expected": {
+        "headlineIncludes": "通勤保温杯",
+        "durations_seconds": [
+          3,
+          9,
+          3
+        ],
+        "total_seconds": 15
+      },
+      "workedExample": "https://aipmandy.github.io/ai-china-content-commerce-handbook/#exercise-1",
+      "source": [
+        {
+          "name": {
+            "zh": "第 9 章 · 卖点证据",
+            "en": "9 · Product evidence"
+          },
+          "url": "https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/09.html"
+        },
+        {
+          "name": {
+            "zh": "第 5 章 · 单品成本",
+            "en": "5 · Unit costs"
+          },
+          "url": "https://aipmandy.github.io/ai-china-content-commerce-handbook/chapters/05.html"
+        }
+      ],
+      "next": {
+        "title": {
+          "zh": "复核订单贡献",
+          "en": "Check the order margin"
+        },
+        "url": "https://aipmandy.github.io/ai-china-content-commerce-handbook/#tools"
+      }
+    }
+  ]
+}

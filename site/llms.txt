@@ -10,6 +10,18 @@
 - [咨询与服务](https://metaver.vip/services)
 - 微信：AIPMAndy
 
+## [练习与方法出处](https://aipmandy.github.io/ai-china-content-commerce-handbook/#worked-example)
+
+[智能体指南](https://aipmandy.github.io/ai-china-content-commerce-handbook/agent-guide.md) · [JSON 输入、错误及预期输出](https://aipmandy.github.io/ai-china-content-commerce-handbook/task-examples.json) · [打开练习](https://aipmandy.github.io/ai-china-content-commerce-handbook/#worksheet)
+
+教学模拟，链接说明方法，示例数字不代表实际经营结果。无需登录。输入只在本页处理。不要填写客户资料，也不要将输入放进链接。
+
+按 0–3、3–12、12–15 秒分段。输出三段分镜和一条复查建议。须填写两项。缺少实拍证据时保留问题，不能给出性能结论。
+
+订单须核对付款、退款和来源。拍完分镜只说明脚本已执行。
+
+- [15 秒怎么拍清楚保温杯会不会漏？](https://aipmandy.github.io/ai-china-content-commerce-handbook/#exercise-1) 0–3 秒问“放进包里会漏吗？”；3–12 秒连续拍摄装水、扣盖、倒置；12–15 秒展示杯口和纸巾。3 + 9 + 3 = 15 秒，只描述镜头里实际发生的事。
+
 ## 开始实操
 - [网站首页](https://aipmandy.github.io/ai-china-content-commerce-handbook/)
 - [使用说明](https://aipmandy.github.io/ai-china-content-commerce-handbook/about.html)
