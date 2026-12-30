@@ -162,4 +162,24 @@
 <section class="section"><div class="container"><div class="feature-row"><div class="feature"><b>先拿证据</b><p>每个动作都要有实物、真实评论、后台数据或授权记录。</p></div><div class="feature"><b>用 AI 提效</b><p>AI 帮你研究、编写脚本、整理素材、分析数据，不伪造产品与成交。</p></div><div class="feature"><b>先算钱再放大</b><p>GMV、到账与净利润分开，退货、流量费用、人工都计算进去。</p></div></div></div></section>
 <section class="section" id="resources"><div class="container"><div class="section-head"><div><span class="tag">07 / SOURCE & RULES</span><h2>官方入口与证据账本</h2><p>重要规则以官方原文、平台当前后台为准。下方明确显示原始来源台账日期，不代表今天重新核实；历史商业案例只复刻动作，不复制收入数字。</p></div></div><div class="resources" id="sourceGrid"></div></div></section><section class="section section-contact" id="contact" aria-label="作者官网及微信"><div class="container"><div class="contact-panel"><div class="contact-panel-copy"><span class="tag">MEET THE AUTHOR · AI酋长Andy</span><h2>需要把 AI 内容电商落到自己的业务？</h2><p>这份开源手册始终免费。如果你正在做抖音、小红书、快手、视频号的内容电商，想用 AI 改进内容生产或找人一起梳理商业路径，欢迎联系我。</p><p class="wechat-display">个人微信：<strong>AIPMAndy</strong><span class="contact-feedback" role="status" aria-live="polite"></span></p></div><div class="contact-buttons"><a class="btn" href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">访问个人官网 ↗</a><a class="btn contact-outline" href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer">访问星觉科技官网 ↗</a><button type="button" class="btn contact-outline js-copy-wechat" data-wechat="AIPMAndy">复制微信号 AIPMAndy</button><a class="contact-service-link" href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer">查看咨询与陪跑服务 →</a></div></div></div></section></main>
 <footer class="footer"><div class="container"><b>AI酋长Andy · 开源实战项目</b><div>从真实需求出发，让普通人学会用 AI 做产品、内容与生意。本站数据基准：2026-11-05。</div><p>个人官网：<a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">metaver.vip</a> · 个人微信：<strong>AIPMAndy</strong> · <a href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer">星觉科技官网</a> · <a href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer">咨询与服务</a> · <a href="about.html">使用说明</a></p><p>开源协议 MIT · 事实更新欢迎通过 GitHub Issue / Pull Request 提交来源链接 · 本网站不上传或采集你的输入数据。</p></div></footer>
-<script src="data.js"></script><script src="assets/model.js"></script><script src="assets/app.js" defer></script><script src="assets/contact.js" defer></script></body></html>
+<script src="data.js"></script><script src="assets/model.js"></script><script src="assets/app.js" defer></script><script src="assets/contact.js" defer></script><script data-aw="pv-v1">
+(() => {
+ if (location.origin!=='https://aipmandy.github.io' || top!==self || window.__awVisible || navigator.doNotTrack==='1' || navigator.globalPrivacyControl || navigator.webdriver) return;
+ const path='/ai-china-content-commerce-handbook/';
+ if (path==='/' ? !['/','/index.html'].includes(location.pathname) : !location.pathname.startsWith(path)) return;
+ window.__awVisible=true;
+ let sent=false;
+ function show(){
+  if(sent || document.visibilityState!=='visible' || document.prerendering)return;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(sent || document.visibilityState!=='visible' || document.prerendering)return;
+   sent=true;
+   document.removeEventListener('visibilitychange',show);
+   fetch('https://metaver.vip/api/analytics/collect',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify({type:'PAGE_VIEW',path,target:'pages:visible-v1'})}).catch(()=>{});
+  }));
+ }
+ document.addEventListener('visibilitychange',show);
+ show();
+})();
+</script>
+</body></html>
